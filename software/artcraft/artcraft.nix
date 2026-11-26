@@ -2,6 +2,7 @@
   config,
   pkgs,
   lib,
+  role,
   ...
 }:
 
@@ -18,6 +19,8 @@ in
 {
   home.packages = [
     deckcraft
+  ];
+  ++ lib.optionals (role == "work") [
     gridcraft
   ];
 }
