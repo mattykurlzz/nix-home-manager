@@ -13,12 +13,29 @@
       "url": "https://github.com/storytold/deckcraft/archive/9ec39267931c0163dd5648c879043edcb9603cb8.tar.gz",
       "hash": "sha256-sxLcPfXXitvbQWWRV3pdsLEHYLde05qp7/QRinNz0xc="
     },
+    "gridcraft": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "storytold",
+        "repo": "gridcraft"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v0.19.1",
+      "revision": "476448d7d9f3a5f8e93fcf7d98b47fd52293fe7f",
+      "url": "https://api.github.com/repos/storytold/gridcraft/tarball/refs/tags/v0.19.1",
+      "hash": "sha256-/dkhjj+BcL/+b/psYpRdO/vEG0zpiAt5fpIqkG7WLMw="
+    },
     "nixpkgs": {
       "type": "Channel",
       "name": "nixpkgs-unstable",
+      "artifact": "nixexprs.tar.xz",
       "url": "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1100667.674a2028661e/nixexprs.tar.xz",
       "hash": "sha256-GNxqGToDYDZH2M4YeIj5nLPEyljtn3hEdIFY1/JNm0M="
     }
   },
-  "version": 7
+  "version": 8
 }
