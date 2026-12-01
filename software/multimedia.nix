@@ -1,11 +1,13 @@
 { pkgs, role, ... }:
 
 {
-  home.packages = with pkgs; [
-    (vivaldi.override {
-      commandLineArgs = "--password-store=gnome-libsecret";
-    })
-    telegram-desktop
+  home.packages =
+    with pkgs;
+    [
+      (vivaldi.override {
+        commandLineArgs = "--password-store=gnome-libsecret";
+      })
+      telegram-desktop
 
     xwayland-satellite
   ] ++ lib.optionals (role == "home") [ 
