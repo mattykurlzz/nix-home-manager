@@ -9,14 +9,16 @@
   home.packages =
     with pkgs;
     [
-      alacritty
+      kitty
       git
       docker
       docker-compose
       git-graph
+      tree
 
       # For yazi gvfs mount
       glib
+      npins
     ]
     ++ lib.optionals (role == "work") [
     pass
