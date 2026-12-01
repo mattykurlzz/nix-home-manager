@@ -18,5 +18,8 @@
       # For yazi gvfs mount
       glib
     ]
-    ++ lib.optionals (role == "work") [ pass ];
+    ++ lib.optionals (role == "work") [
+    pass
+    tigervnc
+    ];
 }

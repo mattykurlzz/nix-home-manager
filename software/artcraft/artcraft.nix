@@ -19,7 +19,7 @@ in
 {
   home.packages = [
     deckcraft
-  ];
+  ]
   ++ lib.optionals (role == "work") [
     gridcraft
   ];
