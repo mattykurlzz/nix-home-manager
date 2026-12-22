@@ -46,6 +46,33 @@
       Type = "notify";
       Slice = "session.slice";
       ExecStart = "${pkgs.niri}/bin/niri --session";
+      # niri spawns bind targets (kitty, fuzzel) via `systemd-run --user`,
+      # which inherits this unit's environment. The user systemd manager's
+      # default PATH has no ~/.nix-profile/bin, so bare `spawn "kitty"` fails
+      # with "erspawning: fuzzel: No such file or directory". Prepend the Nix
+      # profile (both per-user and the system profile) so Mod+T/Mod+D resolve.
+      Environment = [
+        "PATH=/run/current-system/sw/bin:/home/imamontov/.nix-profile/bin:/usr/local/bin:/usr/bin:/bin"
+      ];
+    };
+  };
+
+  # Start the bar from the session target (After=graphical-session.target),
+  # after niri is fully up. niri's own spawn-at-startup "waybar" raced the
+  # session startup and failed to come up in the first session; declaring it
+  # here makes it reliable. swaync.service is the distro unit that owns
+  # org.freedesktop.Notifications, so mako must not be spawned anywhere.
+  systemd.user.services.waybar = {
+    Unit = {
+      Description = "Waybar status bar";
+      PartOf = [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${pkgs.waybar}/bin/waybar";
+    };
+    Install = {
+      WantedBy = [ "graphical-session.target" ];
     };
   };
 }

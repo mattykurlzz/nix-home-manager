@@ -1,0 +1,28 @@
+# Huion HS611 tablet — udev rules
+#
+# Needs root to install (this file is a ${pkgs.writeText} template; see tablet.nix):
+#   sudo cp /etc/udev/rules.d/99-hs611.rules   (or run: `install -m 644 99-hs611.rules /etc/udev/rules.d/`
+#   sudo udevadm control --reload && sudo udevadm trigger
+
+# Give the current user (input group) access to the tablet's hidraw device so
+# OpenTabletDriver can talk to it directly. /dev/hidraw* is root:root 600 by
+# default.
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="256c", GROUP="input", MODE="0660"
+
+# Give the `input` group access to /dev/uinput so the niri-tablet daemon can
+# create its virtual device (synthetic mouse back/forward/middle + wheel scroll
+# + keyboard combos). Requires root to install; reload after:
+#   sudo udevadm control --reload && sudo udevadm trigger
+KERNEL=="uinput", SUBSYSTEM=="misc", GROUP="input", MODE="0660"
+
+# NOTE: The kernel hid_uclogic driver already exposes a fully working pen for the
+# HS611 (pressure, tilt). We rely on that driver for the pen (niri/libinput maps
+# it to the output). We do NOT enable the old LIBINPUT_IGNORE_DEVICE trick here:
+# OpenTabletDriver 0.6.8.1 cannot detect the HS611 on this kernel (its HS611
+# driver fails to read HID string #201 -> EBADF), so OTD cannot be the pen
+# provider. The hidraw rule above is kept so OTD's GUI can still be used
+# manually if detection ever gets fixed.
+#
+# Therefore there is intentionally no LIBINPUT_IGNORE_DEVICE rule. The kernel
+# pen ("HUION Huion Tablet_HS611", idVendor 256c idProduct 006f) is what moves
+# the cursor; niri maps it via `input > tablet { map-to-output }`.

@@ -8,6 +8,7 @@
     #     ./ask-sh.nix
     ./multimedia.nix
     ./rclone.nix
+    ./tablet/tablet.nix
     ./yazi.nix
     ./window-manager/window-manager.nix
   ];
