@@ -84,4 +84,15 @@
       WantedBy = [ "graphical-session.target" ];
     };
   };
+
+  xdg.desktopEntries = lib.mkIf (role == "home") {
+    tlauncher = {
+      name = "TLauncher";
+      comment = "Minecraft launcher";
+      exec = "${pkgs.jre}/bin/java -Dawt.toolkit.name=XToolkit -jar ${config.home.homeDirectory}/Applications/TLauncher/TLauncher.jar";
+      settings.Path = "${config.home.homeDirectory}/Applications/TLauncher";
+      terminal = false;
+      categories = [ "Game" ];
+    };
+  };
 }
