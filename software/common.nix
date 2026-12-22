@@ -21,7 +21,7 @@
       npins
     ]
     ++ lib.optionals (role == "work") [
-    pass
-    tigervnc
+      pass
+      tigervnc
     ];
 }

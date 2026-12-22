@@ -18,5 +18,6 @@
     ./tablet/tablet.nix
     ./yazi.nix
     ./window-manager/window-manager.nix
-  ];
+  ]
+  ++ lib.optionals hostsLlm [ ./llm-hosting.nix ];
 }

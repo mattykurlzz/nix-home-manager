@@ -6,6 +6,7 @@
     [
       # compilers
       clang # C/C++
+      jdk17
 
       # debuggers
       lldb # C/C++
