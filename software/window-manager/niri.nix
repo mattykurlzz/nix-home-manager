@@ -11,7 +11,13 @@
 # This module registers niri as a user service (faithful to the unit the niri
 # package ships) and adds a niri-native XDG portal backend.
 
-{ pkgs, ... }:
+{
+  pkgs,
+  role,
+  lib,
+  config,
+  ...
+}:
 
 {
   # niri-native XDG portal backend: screenshots, global shortcuts, screen share.
@@ -39,7 +45,10 @@
       Description = "A scrollable-tiling Wayland compositor";
       BindsTo = [ "graphical-session.target" ];
       Before = [ "graphical-session.target" ];
-      Wants = [ "graphical-session-pre.target" "xdg-desktop-autostart.target" ];
+      Wants = [
+        "graphical-session-pre.target"
+        "xdg-desktop-autostart.target"
+      ];
       After = [ "graphical-session-pre.target" ];
     };
     Service = {

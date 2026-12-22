@@ -14,6 +14,9 @@ let
   gridcraft = pkgs.callPackage ./gridcraft.nix {
     src = sources.gridcraft;
   };
+  photocraft = pkgs.callPackage ./photocraft.nix {
+    src = sources.photocraft;
+  };
   # add sources with npins add <...>
 in
 {
@@ -22,5 +25,8 @@ in
   ]
   ++ lib.optionals (role == "work") [
     gridcraft
+  ]
+  ++ lib.optionals (role == "home") [
+    photocraft
   ];
 }

@@ -22,24 +22,33 @@ in
 
   # Build a Home Manager configuration for an identity.
   mkConfig =
-    { username
-    , host
-    , role ? "base"
-    , isDebian ? false
-#     , personal ? false
-    , extraModules ? [ ]
+    {
+      username,
+      host,
+      role ? "base",
+      isDebian ? false,
+      hostsLlm ? false,
+      usesAgents ? false,
+      #     , personal ? false
+      extraModules ? [ ],
     }:
     home-manager.lib.homeManagerConfiguration {
       pkgs = nixpkgs.legacyPackages.${system}.extend baseOverlays;
-      extraSpecialArgs = { inherit isDebian role; };
-      modules =
-        [
-          ./home.nix
-          {
-            home.username = username;
-            home.homeDirectory = "/home/${username}";
-          }
-        ]
-        ++ extraModules;
+      extraSpecialArgs = {
+        inherit
+          isDebian
+          role
+          hostsLlm
+          usesAgents
+          ;
+      };
+      modules = [
+        ./home.nix
+        {
+          home.username = username;
+          home.homeDirectory = "/home/${username}";
+        }
+      ]
+      ++ extraModules;
     };
 }

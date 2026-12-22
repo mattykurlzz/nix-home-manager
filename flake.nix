@@ -18,7 +18,11 @@
     {
       # Portable default / CI configuration: no OS, no role, no personal profile.
       homeConfigurations."default" = mkConfig {
-        username = let u = builtins.getEnv "USER"; in if u == "" then "default" else u;
+        username =
+          let
+            u = builtins.getEnv "USER";
+          in
+          if u == "" then "default" else u;
         host = "default";
         role = "base";
       };
@@ -29,7 +33,8 @@
         host = "NB-9558";
         role = "work";
         isDebian = true;
-#         personal = true;
+        usesAgents = true;
+        #         personal = true;
       };
 
       homeConfigurations."avnek" = mkConfig {
@@ -37,7 +42,9 @@
         host = "avnek";
         role = "home";
         isDebian = false;
-#         personal = true;
+        hostsLlm = true;
+        usesAgents = true;
+        #         personal = true;
       };
     };
 }

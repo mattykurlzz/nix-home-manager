@@ -1,4 +1,11 @@
-{ config, pkgs, role, ... }:
+{
+  config,
+  pkgs,
+  role,
+  hostsLlm,
+  lib,
+  ...
+}:
 
 {
   imports = [

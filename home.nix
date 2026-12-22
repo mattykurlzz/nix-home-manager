@@ -4,6 +4,8 @@
   lib,
   isDebian,
   role,
+  hostsLlm,
+  usesAgents,
   ...
 }:
 
