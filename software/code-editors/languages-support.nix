@@ -32,6 +32,7 @@
 
       # misc
       vscode-extensions.vadimcn.vscode-lldb.adapter
+      cmake
     ]
     ++ lib.optionals (role == "home") [ rustup ];
 }
